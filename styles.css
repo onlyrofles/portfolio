@@ -702,6 +702,22 @@ svg {
     #150a0a;
 }
 
+/* Real screenshot of the equipment rental site */
+.project__cover--d {
+  background:
+    linear-gradient(rgba(12, 12, 12, 0.3), rgba(12, 12, 12, 0.3)),
+    url("img/stroytech-cover.png") center / cover no-repeat,
+    #111;
+}
+
+/* Real screens of the studio Mini App */
+.project__cover--e {
+  background:
+    linear-gradient(rgba(12, 12, 12, 0.3), rgba(12, 12, 12, 0.3)),
+    url("img/balagan-cover.png") center / cover no-repeat,
+    #0b0b0c;
+}
+
 .project__cover--c {
   background:
     radial-gradient(60% 80% at 50% 20%, rgba(118, 33, 176, 0.55), transparent 70%),
