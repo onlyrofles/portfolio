@@ -686,12 +686,12 @@ svg {
 }
 
 /* Placeholder covers: gradient blobs until real screenshots exist */
-/* Real screenshot of the finished landing, slightly dimmed so the label stays readable */
+/* Real screenshot of the SNDVCH link page, slightly dimmed so the label stays readable */
 .project__cover--a {
   background:
     linear-gradient(rgba(12, 12, 12, 0.3), rgba(12, 12, 12, 0.3)),
-    url("img/drova-cover.png") center / cover no-repeat,
-    #120815;
+    url("img/sndvch-cover.png") center / cover no-repeat,
+    #2f3b91;
 }
 
 /* Real screenshot of the bot chat */
@@ -718,11 +718,12 @@ svg {
     #0b0b0c;
 }
 
+/* Real screenshot of the MTS quiz start screen */
 .project__cover--c {
   background:
-    radial-gradient(60% 80% at 50% 20%, rgba(118, 33, 176, 0.55), transparent 70%),
-    radial-gradient(60% 70% at 85% 85%, rgba(190, 76, 0, 0.4), transparent 70%),
-    #0e0a16;
+    linear-gradient(rgba(12, 12, 12, 0.3), rgba(12, 12, 12, 0.3)),
+    url("img/mts-cover.png") center / cover no-repeat,
+    #3a5099;
 }
 
 .project__cover span {
@@ -762,6 +763,11 @@ svg {
 .badge--muted {
   background: rgba(255, 255, 255, 0.07);
   color: var(--muted);
+}
+
+.badge--progress {
+  background: rgba(255, 138, 61, 0.14);
+  color: #ff9f5c;
 }
 
 .project h3 {
