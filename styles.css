@@ -690,7 +690,7 @@ svg {
 .project__cover--a {
   background:
     linear-gradient(rgba(12, 12, 12, 0.3), rgba(12, 12, 12, 0.3)),
-    url("img/sndvch-cover.png") center / cover no-repeat,
+    url("img/sndvch-cover.png?v=2") center / cover no-repeat,
     #2f3b91;
 }
 
