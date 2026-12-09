@@ -1,3 +1,6 @@
 node_modules/
 .dev.vars
 .wrangler/
+
+# Database copies may hold visitors' data: never commit
+backups/
