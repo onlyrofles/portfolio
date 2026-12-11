@@ -135,13 +135,100 @@
   }
 
   // ----- Cursor spotlight on cards -----
-  document.querySelectorAll('.glass').forEach(function (card) {
+  function spotlight(card) {
     card.addEventListener('mousemove', function (event) {
       var rect = card.getBoundingClientRect();
       card.style.setProperty('--mx', (event.clientX - rect.left) + 'px');
       card.style.setProperty('--my', (event.clientY - rect.top) + 'px');
     });
-  });
+  }
+
+  document.querySelectorAll('.glass').forEach(spotlight);
+
+  // ----- Reviews: cards come from reviews.json, the form sends the text through Telegram -----
+  // The bot (reviews-bot/) parses "<REVIEW_HEAD>N/5\n<text>"; its tests read these two constants
+  var REVIEW_BOT = 'onlyroflesreviewbot';
+  var REVIEW_HEAD = 'Отзыв для ONLYROFLES · ';
+  var reviewsList = document.getElementById('reviews-list');
+  var reviewsEmpty = document.getElementById('reviews-empty');
+  var reviewForm = document.getElementById('review-form');
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  // Review data is written by strangers: it goes into the page through textContent only
+  function reviewCard(review) {
+    var name = String(review.name || 'Без имени');
+    var rating = Math.min(5, Math.max(0, parseInt(review.rating, 10) || 0));
+    var card = el('article', 'glass review');
+    var head = el('header', 'review__head');
+    var who = el('div');
+    var stars = el('p', 'review__stars', '★'.repeat(rating) + '☆'.repeat(5 - rating));
+    var avatar;
+
+    if (review.avatar) {
+      avatar = el('img', 'review__avatar');
+      avatar.src = review.avatar;
+      avatar.alt = '';
+      avatar.width = 48;
+      avatar.height = 48;
+      avatar.loading = 'lazy';
+    } else {
+      avatar = el('span', 'review__avatar', Array.from(name)[0]);
+      avatar.setAttribute('aria-hidden', 'true');
+    }
+
+    stars.setAttribute('role', 'img');
+    stars.setAttribute('aria-label', 'Оценка ' + rating + ' из 5');
+    who.appendChild(el('h3', '', name));
+    who.appendChild(stars);
+    head.appendChild(avatar);
+    head.appendChild(who);
+    card.appendChild(head);
+    card.appendChild(el('p', 'review__text', String(review.text || '')));
+    card.appendChild(el('small', '', String(review.date || '').split('-').reverse().join('.')));
+    spotlight(card);
+    return card;
+  }
+
+  if (reviewsList && window.fetch) {
+    fetch('reviews.json', { cache: 'no-cache' })
+      .then(function (response) {
+        if (!response.ok) throw new Error(response.status);
+        return response.json();
+      })
+      .then(function (reviews) {
+        if (!reviews.length) throw new Error('no reviews yet');
+        reviews.forEach(function (review) { reviewsList.appendChild(reviewCard(review)); });
+      })
+      .catch(function () { reviewsEmpty.hidden = false; });
+  }
+
+  if (reviewForm) {
+    reviewForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var field = reviewForm.elements.text;
+      var status = document.getElementById('review-status');
+      var rating = reviewForm.elements.rating.value;
+      var text = field.value.trim();
+      if (!text) field.focus();
+      if (!rating || !text) return;
+
+      var message = REVIEW_HEAD + rating + '/5\n' + text;
+      status.textContent = 'Telegram открыт. Осталось нажать «отправить».';
+      // ponytail: the clipboard is only a fallback for a bot chat that opens without the draft; if the copy fails the hint stays without "вставьте"
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(message).then(function () {
+          status.textContent = 'Telegram открыт. Если поле ввода там пустое, вставьте текст: он уже скопирован.';
+        }, function () {});
+      }
+      window.open('https://t.me/' + REVIEW_BOT + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
+    });
+  }
 
   // ----- Footer year -----
   document.getElementById('year').textContent = new Date().getFullYear();

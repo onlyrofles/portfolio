@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -27,7 +27,7 @@
         <a href="#about">Обо мне</a>
         <a href="#services">Услуги</a>
         <a href="#projects">Проекты</a>
-        <a href="#process">Процесс</a>
+        <a href="#reviews">Отзывы</a>
       </div>
       <a class="pill-nav__cta" href="#contact">Контакт</a>
       <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-controls="nav-links" aria-expanded="false">
@@ -212,36 +212,36 @@
       </div>
     </section>
 
-    <!-- Process -->
-    <section class="section" id="process">
+    <!-- Reviews: cards are rendered by script.js from reviews.json (written by reviews-bot after approval) -->
+    <section class="section" id="reviews">
       <div class="wrap">
         <header class="head reveal">
-          <p class="kicker">03 / Процесс</p>
-          <h2 class="title">Как мы работаем</h2>
+          <p class="kicker">03 / Отзывы</p>
+          <h2 class="title">Что говорят клиенты</h2>
         </header>
 
-        <ol class="steps">
-          <li class="step reveal">
-            <span class="step__num">01</span>
-            <h3>Обсуждаем задачу</h3>
-            <p>Вы рассказываете, что нужно. Я уточняю детали и называю срок и стоимость.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step__num">02</span>
-            <h3>Показываю черновик</h3>
-            <p>Быстро собираю рабочую версию, чтобы вы увидели результат, а не описание.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step__num">03</span>
-            <h3>Вношу правки</h3>
-            <p>Дорабатываю по вашим замечаниям, пока всё не станет так, как нужно.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step__num">04</span>
-            <h3>Запускаю и передаю</h3>
-            <p>Размещаю проект, показываю, как им пользоваться, и остаюсь на связи.</p>
-          </li>
-        </ol>
+        <div class="grid" id="reviews-list"></div>
+        <p class="note" id="reviews-empty" hidden>Отзывов пока нет. Будете первым?</p>
+
+        <form class="glass review-form reveal" id="review-form">
+          <h3>Оставить отзыв</h3>
+          <fieldset class="stars">
+            <legend>Оценка</legend>
+            <label><input type="radio" name="rating" value="1" aria-label="1 из 5" required><span aria-hidden="true">★</span></label>
+            <label><input type="radio" name="rating" value="2" aria-label="2 из 5"><span aria-hidden="true">★</span></label>
+            <label><input type="radio" name="rating" value="3" aria-label="3 из 5"><span aria-hidden="true">★</span></label>
+            <label><input type="radio" name="rating" value="4" aria-label="4 из 5"><span aria-hidden="true">★</span></label>
+            <label><input type="radio" name="rating" value="5" aria-label="5 из 5"><span aria-hidden="true">★</span></label>
+          </fieldset>
+          <div class="review-form__field">
+            <label for="review-text">Ваш отзыв</label>
+            <textarea id="review-text" name="text" maxlength="500" rows="4" required placeholder="Что делали и как всё прошло"></textarea>
+          </div>
+          <button class="btn-pill" type="submit">Отправить через Telegram</button>
+          <p class="review-form__hint">Откроется Telegram с готовым отзывом, останется нажать «отправить». На сайте будут ваши имя и аватарка из Telegram.</p>
+          <p class="review-form__status" id="review-status" role="status"></p>
+          <noscript><p class="review-form__hint">Форме нужен JavaScript. Отзыв можно прислать и мне в Telegram: <a href="https://t.me/onlyrofles">@onlyrofles</a>.</p></noscript>
+        </form>
       </div>
     </section>
 
@@ -262,6 +262,6 @@
     <a href="https://t.me/onlyrofles" target="_blank" rel="noopener">Telegram</a>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

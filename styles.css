@@ -144,6 +144,12 @@ svg {
   opacity: 0.75;
 }
 
+/* .btn-pill sets its own outline, so the global :focus-visible ring has to be restored for keyboards */
+.btn-pill:focus-visible {
+  outline: 2px solid #e9b8ff;
+  outline-offset: 3px;
+}
+
 .btn-pill--lg {
   padding: 18px 52px;
   font-size: 18px;
@@ -815,42 +821,187 @@ svg {
   text-decoration-color: #ff8a3d;
 }
 
-/* ---------- Steps ---------- */
-.steps {
+/* ---------- Reviews ---------- */
+/* Reviews differ in length a lot: each card keeps its own height instead of stretching to the tallest */
+#reviews-list {
+  align-items: start;
+}
+
+#reviews-empty {
+  margin-top: 0;
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.review__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* A photo, or a letter on the brand gradient when there is no photo */
+.review__avatar {
+  flex: none;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.step {
-  padding-top: 24px;
-  border-top: 1px solid var(--border);
-}
-
-.step__num {
-  display: block;
-  margin-bottom: 16px;
-  font-size: 44px;
-  font-weight: 800;
-  line-height: 1;
-  background: linear-gradient(180deg, #e08bff, #be4c00);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.step h3 {
-  margin-bottom: 8px;
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 1.25;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--brand);
   color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
-.step p {
-  font-size: 16px;
-  font-weight: 300;
+.review h3 {
+  margin: 0;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.review .review__stars {
+  color: #ff8a3d;
+  font-weight: 400;
+  letter-spacing: 2px;
+  line-height: 1.3;
+}
+
+.review .review__text {
+  color: var(--text);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.review small {
+  margin-top: auto;
+  font-size: 14px;
   color: var(--muted);
+}
+
+.review-form {
+  display: grid;
+  gap: 20px;
+  max-width: 640px;
+  margin-top: 48px;
+}
+
+/* A form should not jump under the cursor like the cards do */
+.review-form:hover {
+  transform: none;
+}
+
+.review-form h3 {
+  margin: 0;
+}
+
+.stars {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.stars legend,
+.review-form__field label {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.stars label {
+  position: relative;
+  font-size: 36px;
+  line-height: 1;
+  color: rgba(215, 226, 234, 0.22);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.15s, transform 0.15s;
+}
+
+.stars label:hover {
+  transform: scale(1.12);
+}
+
+/* The radio stays in the page for keyboards and screen readers, only the star is visible */
+.stars input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Browsers without :has() highlight only the chosen star */
+.stars input:checked + span {
+  color: #ff8a3d;
+}
+
+/* The chosen star and every star before it */
+.stars label:has(input:checked),
+.stars label:has(~ label input:checked) {
+  color: #ff8a3d;
+}
+
+.stars label:has(input:focus-visible) {
+  outline: 2px solid #e9b8ff;
+  outline-offset: 3px;
+}
+
+.review-form__field {
+  display: grid;
+}
+
+.review-form textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 14px 16px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+
+.review-form textarea::placeholder {
+  color: var(--muted);
+}
+
+button.btn-pill {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.review-form .btn-pill {
+  justify-self: start;
+}
+
+.review-form__hint {
+  font-size: 15px;
+}
+
+.review-form__hint a {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.review-form .review-form__status {
+  color: #e9b8ff;
+  font-weight: 400;
+}
+
+.review-form__status:empty {
+  display: none;
 }
 
 /* ---------- Contact ---------- */
@@ -912,11 +1063,6 @@ svg {
 @media (max-width: 960px) {
   .grid {
     grid-template-columns: 1fr;
-  }
-
-  .steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 20px;
   }
 }
 
@@ -998,8 +1144,11 @@ svg {
 }
 
 @media (max-width: 520px) {
-  .steps {
-    grid-template-columns: 1fr;
+  .review-form .btn-pill {
+    justify-self: stretch;
+    padding: 14px 20px;
+    letter-spacing: 0.1em;
+    text-align: center;
   }
 
   .btn-pill--lg {
